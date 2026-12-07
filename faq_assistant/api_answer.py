@@ -14,8 +14,7 @@ Question: {question}
 Answer in one or two short sentences, using only the passage above."""
 
 
-def get_api_answer(question, passage):
-    # no key configured, or nothing was found to begin with: just show the raw passage
+def get_api_answer(question: str, passage: str) -> str:
     if not API_KEY:
         return passage
 
@@ -30,8 +29,9 @@ def get_api_answer(question, passage):
             max_tokens=200,
             messages=[{"role": "user", "content": prompt}],
         )
-        return message.content[0].text.strip()
+        for block in message.content:
+            if isinstance(block, anthropic.types.TextBlock):
+                return block.text.strip()
+        return passage
     except Exception:
-        # if the API call fails for any reason, fall back to the real passage
-        # instead of showing an error or an unsupported answer
         return passage
