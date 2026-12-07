@@ -9,7 +9,7 @@ STOP_WORDS = {
 }
 
 
-def normalize_word(word):
+def normalize_word(word: str) -> str:
     # crude stemming so "phones" matches "phone" and "used" matches "use"
     if word.endswith("ies") and len(word) > 4:
         word = word[:-3] + "y"
@@ -28,13 +28,13 @@ def normalize_word(word):
     return word
 
 
-def get_keywords(text):
+def get_keywords(text: str) -> list[str]:
     words = re.findall(r"[a-z]+", text.lower())
     words = [w for w in words if w not in STOP_WORDS]
     return [normalize_word(w) for w in words]
 
 
-def search(question, index):
+def search(question: str, index: list[dict[str, str]]) -> dict[str, str] | None:
     question_words = set(get_keywords(question))
 
     best_match = None
