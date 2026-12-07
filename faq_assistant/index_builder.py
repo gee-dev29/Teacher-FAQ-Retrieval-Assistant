@@ -3,7 +3,7 @@ import os
 DOCUMENTS_FOLDER = os.path.join(os.path.dirname(os.path.dirname(__file__)), "documents")
 
 
-def build_index(folder=DOCUMENTS_FOLDER):
+def build_index(folder: str = DOCUMENTS_FOLDER) -> list[dict[str, str]]:
     # each item in the index is one paragraph and the file it came from
     index = []
     for file_name in sorted(os.listdir(folder)):
